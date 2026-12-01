@@ -86,6 +86,7 @@ defmodule ComputeiroWeb do
       import Phoenix.HTML
       # Core UI components
       import ComputeiroWeb.CoreComponents
+      import ComputeiroWeb.EditorialComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
