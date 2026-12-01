@@ -1,0 +1,98 @@
+<Layouts.app
+  flash={@flash}
+  current_scope={assigns[:current_scope]}
+  current_path={assigns[:current_path]}
+>
+  <.page_intro
+    eyebrow="Vitrine viva"
+    title="Projetos"
+    subtitle="Iniciativas reais em andamento, abertas à colaboração comunitária. Não é vitrine de portfólio corporativo: aqui cabem ferramentas locais, estudos coletivos e sistemas voltados a problemas concretos."
+  />
+
+  <.empty_state
+    icon="hero-wrench-screwdriver"
+    title="Nenhuma iniciativa publicada ainda"
+    description="Assim que o cadastro comunitário for aberto, cada projeto terá sua ficha viva indicando o problema enfrentado, o estágio atual e como outras pessoas podem colaborar."
+    class="mb-10"
+  >
+    <:actions>
+      <.link
+        navigate={~p"/codigo-de-conduta"}
+        class="inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-base-100 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-200"
+      >
+        <span>Ler o código de conduta</span>
+      </.link>
+    </:actions>
+  </.empty_state>
+
+  <section aria-labelledby="modelo-fichas-titulo" class="space-y-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="modelo-fichas-titulo" class="text-sm font-semibold text-base-content">
+        Como serão apresentadas as fichas de projeto
+      </h2>
+      <span class="text-xs text-base-content/55">Exemplos estruturais de referência</span>
+    </div>
+
+    <div class="grid gap-4">
+      <article class="rounded-lg border border-base-300 bg-base-100 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <.tag_badge>Dados Públicos</.tag_badge>
+            <.tag_badge variant="outline">Nordeste</.tag_badge>
+          </div>
+          <.tag_badge variant="muted">Exemplo estrutural</.tag_badge>
+        </div>
+
+        <h3 class="mt-3 text-base font-semibold tracking-tight text-base-content">
+          Painel aberto de linhas de transporte municipal
+        </h3>
+
+        <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-base-content/75">
+          Coleta e publica horários e itinerários em formato aberto (GTFS) para facilitar consultas
+          leves em celulares simples e redes móveis lentas.
+        </p>
+
+        <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-base-300/80 pt-3 text-xs text-base-content/65">
+          <div>
+            <dt class="inline font-medium text-base-content/80">Estágio:</dt>
+            <dd class="inline">Em andamento</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-base-content/80">Colaboração buscada:</dt>
+            <dd class="inline">Revisão de acessibilidade e documentação</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="rounded-lg border border-base-300 bg-base-100 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <.tag_badge>Educação Técnica</.tag_badge>
+            <.tag_badge variant="outline">Brasil</.tag_badge>
+          </div>
+          <.tag_badge variant="muted">Exemplo estrutural</.tag_badge>
+        </div>
+
+        <h3 class="mt-3 text-base font-semibold tracking-tight text-base-content">
+          Cadernos práticos de redes e Linux para laboratórios escolares
+        </h3>
+
+        <p class="mt-1.5 max-w-prose text-sm leading-relaxed text-base-content/75">
+          Guias em texto puro e exercícios reproduzíveis offline para turmas de cursos técnicos
+          com máquinas modestas.
+        </p>
+
+        <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-base-300/80 pt-3 text-xs text-base-content/65">
+          <div>
+            <dt class="inline font-medium text-base-content/80">Estágio:</dt>
+            <dd class="inline">Semente</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-base-content/80">Colaboração buscada:</dt>
+            <dd class="inline">Autoria de roteiros e testes em hardware antigo</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </section>
+</Layouts.app>

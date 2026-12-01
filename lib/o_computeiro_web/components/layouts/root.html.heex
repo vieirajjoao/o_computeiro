@@ -1,15 +1,54 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
     <.live_title default="O Computeiro" suffix=" · O Computeiro" phx-no-format>{assigns[:page_title]}</.live_title>
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <script>
+      (() => {
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        const applyTheme = (theme) => {
+          if (!theme || theme === "system") {
+            localStorage.removeItem("phx:theme");
+            document.documentElement.setAttribute("data-theme-source", "system");
+            document.documentElement.setAttribute("data-theme", mediaQuery.matches ? "dark" : "light");
+          } else {
+            localStorage.setItem("phx:theme", theme);
+            document.documentElement.removeAttribute("data-theme-source");
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+        };
+
+        applyTheme(localStorage.getItem("phx:theme") || "system");
+
+        mediaQuery.addEventListener("change", () => {
+          if (!localStorage.getItem("phx:theme")) {
+            applyTheme("system");
+          }
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === "phx:theme") applyTheme(e.newValue || "system");
+        });
+
+        window.addEventListener("phx:set-theme", (e) => {
+          const target = e.target && e.target.closest ? e.target.closest("[data-phx-theme]") : null;
+          if (target) applyTheme(target.dataset.phxTheme);
+        });
+
+        document.addEventListener("click", (e) => {
+          const target = e.target && e.target.closest ? e.target.closest("[data-phx-theme]") : null;
+          if (target) applyTheme(target.dataset.phxTheme);
+        });
+      })();
+    </script>
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
   </head>
-  <body class="bg-lime-50">
+  <body class="min-h-screen flex flex-col bg-base-100 text-base-content antialiased">
     {@inner_content}
   </body>
 </html>

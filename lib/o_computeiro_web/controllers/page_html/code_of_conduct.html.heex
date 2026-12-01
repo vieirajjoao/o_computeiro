@@ -1,0 +1,69 @@
+<Layouts.app
+  flash={@flash}
+  current_scope={assigns[:current_scope]}
+  current_path={assigns[:current_path]}
+>
+  <.page_intro
+    eyebrow="Convivência comunitária"
+    title="Código de Conduta"
+    subtitle="Diretrizes curtas e diretas para manter O Computeiro acolhedor, respeitoso e útil para quem aprende, ensina e constrói tecnologia."
+  />
+
+  <article class="prose">
+    <p class="lead">
+      Este espaço existe para trocas técnicas honestas e colaboração real. Divergência de ideias é
+      bem-vinda; hostilidade contra pessoas, não.
+    </p>
+
+    <h2>1. O que cultivamos</h2>
+    <ul>
+      <li>
+        <strong>Clareza e generosidade técnica:</strong> explique o contexto, cite fontes quando
+        possível e responda dúvidas sem ironia nem condescendência.
+      </li>
+      <li>
+        <strong>Crítica voltada ao trabalho, nunca à pessoa:</strong>
+        questione escolhas de código,
+        arquitetura ou argumentos — não a capacidade ou a origem de quem escreveu.
+      </li>
+      <li>
+        <strong>Acolhimento a diferentes níveis de experiência:</strong>
+        todo mundo começou em algum
+        ponto; perguntas básicas merecem respostas sérias.
+      </li>
+      <li>
+        <strong>Cuidado com o espaço coletivo:</strong>
+        dê créditos a autores, respeite licenças de
+        software livre e evite transformar conversas em autopromoção agressiva.
+      </li>
+    </ul>
+
+    <h2>2. O que não é tolerado</h2>
+    <ul>
+      <li>
+        Assédio, intimidação, discriminação ou discurso de ódio por raça, gênero, orientação sexual,
+        deficiência, origem regional, idade ou condição socioeconômica.
+      </li>
+      <li>
+        Ataques pessoais, ridicularização pública, exposição de dados privados (<em>doxxing</em>) ou
+        perseguição dentro e fora da plataforma.
+      </li>
+      <li>
+        Spam, divulgação enganosa, conteúdo malicioso ou tentativas deliberadas de sabotar debates.
+      </li>
+    </ul>
+
+    <h2>3. Responsabilidade e moderação</h2>
+    <p>
+      Cuidar da convivência é responsabilidade compartilhada. Quando houver violação destas
+      diretrizes, a moderação poderá solicitar ajustes, remover conteúdos ou suspender o acesso para
+      proteger a comunidade.
+    </p>
+
+    <p>
+      Este texto evolui de forma transparente junto com a comunidade. Antes de publicar, vale
+      também consultar o <.link navigate={~p"/guia-markdown"}>Guia de Markdown</.link>
+      e o <.link navigate={~p"/editorial"}>Editorial</.link>.
+    </p>
+  </article>
+</Layouts.app>

@@ -14,10 +14,24 @@ defmodule ComputeiroWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :feed do
+    plug :put_secure_browser_headers
+  end
+
   scope "/", ComputeiroWeb do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/projetos", PageController, :projects
+    get "/editorial", PageController, :editorial
+    get "/guia-markdown", PageController, :markdown_guide
+    get "/codigo-de-conduta", PageController, :code_of_conduct
+  end
+
+  scope "/", ComputeiroWeb do
+    pipe_through :feed
+
+    get "/feed.xml", PageController, :feed
   end
 
   # Other scopes may use custom stacks.

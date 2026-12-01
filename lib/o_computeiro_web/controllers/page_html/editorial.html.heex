@@ -1,0 +1,94 @@
+<Layouts.app
+  flash={@flash}
+  current_scope={assigns[:current_scope]}
+  current_path={assigns[:current_path]}
+>
+  <article class="prose mx-auto">
+    <header class="not-prose border-b border-base-300 pb-6 mb-8">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-base-content/65">
+        <.tag_badge>Editorial de lançamento</.tag_badge>
+        <span aria-hidden="true">·</span>
+        <span>Prévia de leitura</span>
+        <span aria-hidden="true">·</span>
+        <span>3 min de leitura</span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-base-content sm:text-4xl leading-tight">
+        Computação para melhorar a vida real: além da fábrica de sistemas privados
+      </h1>
+
+      <p class="mt-3 text-base leading-relaxed text-base-content/75">
+        Por que estamos construindo um espaço comunitário independente em português, voltado à
+        emancipação computacional, ao texto puro e à colaboração sem pressa.
+      </p>
+    </header>
+
+    <p class="lead">
+      Grande parte da nossa formação e da nossa rotina em tecnologia gira em torno de metas de
+      curto prazo, métricas de retenção e problemas desenhados longe da realidade de quem vive e
+      trabalha no Brasil. Ainda assim, saber construir software continua sendo uma ferramenta
+      poderosa para resolver dificuldades concretas do cotidiano.
+    </p>
+
+    <p>
+      <strong>O Computeiro</strong> nasce da vontade de criar uma praça calma para quem estuda,
+      ensina e trabalha com computação no país — não para competir por atenção, mas para trocar
+      experiência técnica honesta, documentar aprendizados e articular projetos úteis.
+    </p>
+
+    <blockquote>
+      <p>
+        Tecnologia emancipadora não precisa parecer espetáculo: ela precisa ser compreensível,
+        auditável, leve e capaz de servir às pessoas comuns no lugar onde elas vivem.
+      </p>
+    </blockquote>
+
+    <h2>O que significa sair da fábrica de sistemas privados</h2>
+
+    <p>
+      Não se trata de negar o trabalho assalariado nem de idealizar a programação como missão
+      solitária. Trata-se de reconhecer que nosso ofício não termina no fechamento de uma tarefa
+      corporativa. Quando compartilhamos diagnóstico, código aberto e método de trabalho, ampliamos
+      a autonomia técnica de escolas, coletivos, pequenos negócios, serviços públicos e novos
+      estudantes.
+    </p>
+
+    <h2>Por que escolhemos o formato editorial e o texto puro</h2>
+
+    <p>
+      Plataformas guiadas por algoritmos premiam pressa, polêmica e ruído. Aqui fazemos o caminho
+      inverso, com escolhas simples e deliberadas:
+    </p>
+
+    <ul>
+      <li>
+        <strong>Ordem cronológica:</strong> o que foi escrito recentemente aparece primeiro, sem
+        pontuação artificial, curtidas competitivas nem rankings de influência.
+      </li>
+      <li>
+        <strong>Escrita em Markdown:</strong>
+        texto simples sobrevive ao tempo, consome poucos dados
+        e respeita leitores de tela e navegação por teclado.
+      </li>
+      <li>
+        <strong>Projetos como prática coletiva:</strong>
+        espaço para iniciativas reais em andamento,
+        onde pedir ajuda e mostrar trabalho inacabado faz parte do processo.
+      </li>
+      <li>
+        <strong>Crescimento gradual por convites:</strong> preservar a qualidade das conversas
+        importa mais do que inflar números de cadastro.
+      </li>
+    </ul>
+
+    <h2>Um convite aberto à construção</h2>
+
+    <p>
+      Esta é a primeira pedra da casa. Enquanto os recursos de publicação, fichas de projeto e
+      convites amadurecem, você já pode conhecer nosso
+      <.link navigate={~p"/guia-markdown"}>Guia de Markdown</.link>
+      e ler o <.link navigate={~p"/codigo-de-conduta"}>Código de Conduta</.link>
+      que orienta a convivência por aqui.
+    </p>
+  </article>
+</Layouts.app>

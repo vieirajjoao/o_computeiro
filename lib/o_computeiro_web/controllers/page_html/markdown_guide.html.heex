@@ -1,0 +1,165 @@
+<Layouts.app
+  flash={@flash}
+  current_scope={assigns[:current_scope]}
+  current_path={assigns[:current_path]}
+>
+  <.page_intro
+    eyebrow="Documentação viva"
+    title="Guia de Markdown"
+    subtitle="Em O Computeiro escrevemos em texto puro com Markdown. É simples de aprender, legível em qualquer dispositivo e amigável para leitores de tela."
+  />
+
+  <section aria-labelledby="porque-texto-puro" class="prose mb-10">
+    <h2 id="porque-texto-puro" class="!mt-0 !border-t-0 !pt-0">Por que texto puro?</h2>
+    <p>
+      Um texto escrito em Markdown continua perfeitamente legível mesmo sem renderizador, ocupa
+      poucos kilobytes na rede e não fica preso a formatos fechados. Além disso, incentiva uma
+      estrutura clara — títulos bem organizados, listas objetivas e trechos de código bem
+      delimitados — que melhora a leitura para todo mundo.
+    </p>
+  </section>
+
+  <section aria-labelledby="exemplos-basicos" class="space-y-6">
+    <h2 id="exemplos-basicos" class="text-lg font-semibold tracking-tight text-base-content">
+      Exemplos básicos: sintaxe e resultado
+    </h2>
+
+    <div class="space-y-4">
+      <article class="rounded-lg border border-base-300 bg-base-100 overflow-hidden">
+        <div class="border-b border-base-300 bg-base-200/60 px-4 py-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-base-content/75">
+            Títulos e parágrafos
+          </h3>
+        </div>
+        <div class="grid gap-4 p-4 sm:grid-cols-2">
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Sintaxe Markdown</p>
+            <pre class="overflow-x-auto rounded-md border border-base-300 bg-base-200/70 p-3 font-mono text-xs leading-relaxed text-base-content"><code>## Como rodar localmente
+
+Clone o repositório e execute `mix setup`.</code></pre>
+          </div>
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Resultado</p>
+            <div class="rounded-md border border-base-300/70 bg-base-100 p-3 text-sm">
+              <p class="text-base font-semibold text-base-content">Como rodar localmente</p>
+              <p class="mt-1.5 text-base-content/80">
+                Clone o repositório e execute <code class="rounded border border-base-300 bg-base-200 px-1 py-0.5 font-mono text-xs">
+                  mix setup
+                </code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg border border-base-300 bg-base-100 overflow-hidden">
+        <div class="border-b border-base-300 bg-base-200/60 px-4 py-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-base-content/75">
+            Ênfase e links descritivos
+          </h3>
+        </div>
+        <div class="grid gap-4 p-4 sm:grid-cols-2">
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Sintaxe Markdown</p>
+            <pre class="overflow-x-auto rounded-md border border-base-300 bg-base-200/70 p-3 font-mono text-xs leading-relaxed text-base-content"><code>Use **negrito** para destaque e *itálico* com moderação.
+
+Leia o [Código de Conduta](/codigo-de-conduta).</code></pre>
+          </div>
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Resultado</p>
+            <div class="rounded-md border border-base-300/70 bg-base-100 p-3 text-sm leading-relaxed text-base-content/85 space-y-2">
+              <p>
+                Use <strong class="font-semibold text-base-content">negrito</strong>
+                para destaque e <em>itálico</em>
+                com moderação.
+              </p>
+              <p>
+                Leia o <.link
+                  navigate={~p"/codigo-de-conduta"}
+                  class="underline underline-offset-4 hover:opacity-80"
+                >
+                  Código de Conduta
+                </.link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg border border-base-300 bg-base-100 overflow-hidden">
+        <div class="border-b border-base-300 bg-base-200/60 px-4 py-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-base-content/75">
+            Listas e citações
+          </h3>
+        </div>
+        <div class="grid gap-4 p-4 sm:grid-cols-2">
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Sintaxe Markdown</p>
+            <pre class="overflow-x-auto rounded-md border border-base-300 bg-base-200/70 p-3 font-mono text-xs leading-relaxed text-base-content"><code>- Descreva o contexto do problema
+- Compartilhe o que já tentou
+
+> Uma boa pergunta já resolve metade do caminho.</code></pre>
+          </div>
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Resultado</p>
+            <div class="rounded-md border border-base-300/70 bg-base-100 p-3 text-sm text-base-content/85 space-y-2.5">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Descreva o contexto do problema</li>
+                <li>Compartilhe o que já tentou</li>
+              </ul>
+              <blockquote class="border-l-2 border-base-content/35 pl-3 italic text-base-content/75">
+                Uma boa pergunta já resolve metade do caminho.
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="rounded-lg border border-base-300 bg-base-100 overflow-hidden">
+        <div class="border-b border-base-300 bg-base-200/60 px-4 py-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-base-content/75">
+            Blocos de código
+          </h3>
+        </div>
+        <div class="grid gap-4 p-4 sm:grid-cols-2">
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Sintaxe Markdown</p>
+            <pre class="overflow-x-auto rounded-md border border-base-300 bg-base-200/70 p-3 font-mono text-xs leading-relaxed text-base-content"><code>```elixir
+Enum.map([1, 2, 3], &amp;(&amp;1 * 2))
+```</code></pre>
+          </div>
+          <div>
+            <p class="mb-1.5 text-xs font-medium text-base-content/60">Resultado</p>
+            <div class="rounded-md border border-base-300/70 bg-base-100 p-3">
+              <pre class="overflow-x-auto rounded border border-base-300 bg-base-200/60 p-2.5 font-mono text-xs text-base-content"><code>Enum.map([1, 2, 3], &amp;(&amp;1 * 2))</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="dicas-acessibilidade"
+    class="mt-10 rounded-lg border border-base-300 bg-base-200/40 p-5"
+  >
+    <h2 id="dicas-acessibilidade" class="text-base font-semibold text-base-content">
+      Boas práticas para tornar seu texto acessível
+    </h2>
+    <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-base-content/80">
+      <li>
+        Mantenha a ordem dos títulos (<code>##</code> antes de <code>###</code>) sem pular níveis
+        só por efeito visual.
+      </li>
+      <li>
+        Escreva links que façam sentido fora de contexto — prefira
+        <em>"documentação do Phoenix"</em>
+        em vez de <em>"clique aqui"</em>.
+      </li>
+      <li>
+        Sempre informe o idioma/linguagem nos blocos de código e evite publicar trechos de código
+        como captura de tela.
+      </li>
+    </ul>
+  </section>
+</Layouts.app>

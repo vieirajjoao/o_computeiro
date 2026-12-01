@@ -1,5 +1,78 @@
-<Layouts.app flash={@flash}>
-  <h1>Titulo</h1>
-  <p>Paragrafo</p>
-</Layouts.app> 
+<Layouts.app
+  flash={@flash}
+  current_scope={assigns[:current_scope]}
+  current_path={assigns[:current_path]}
+>
+  <.page_intro
+    eyebrow="Fórum cronológico"
+    title="Feed"
+    subtitle="Discussões assíncronas, dúvidas técnicas, artigos e links comentados em Markdown — ordenados no tempo, sem algoritmo de engajamento nem karma."
+  >
+    <:actions>
+      <.link
+        navigate={~p"/guia-markdown"}
+        class="inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-base-100 px-3 py-1.5 text-xs font-medium text-base-content transition-colors hover:bg-base-200"
+      >
+        <.icon name="hero-document-text-micro" class="size-3.5" />
+        <span>Guia de Markdown</span>
+      </.link>
+    </:actions>
+  </.page_intro>
 
+  <section
+    aria-label="Filtros do feed"
+    class="mb-8 rounded-lg border border-base-300 bg-base-200/35 p-4"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-base-300/80">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-base-content/70">
+        Filtros por tema e região
+      </h2>
+      <span class="text-xs text-base-content/55">Prévia visual · filtros ativos em breve</span>
+    </div>
+
+    <div class="mt-3 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-base-content/65 mr-1">Temas:</span>
+        <.tag_badge variant="active">Todos</.tag_badge>
+        <.tag_badge variant="outline">Sistemas e Infraestrutura</.tag_badge>
+        <.tag_badge variant="outline">Software Livre</.tag_badge>
+        <.tag_badge variant="outline">Dados Públicos</.tag_badge>
+        <.tag_badge variant="outline">Educação Técnica</.tag_badge>
+        <.tag_badge variant="outline">Web e Acessibilidade</.tag_badge>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-base-content/65 mr-1">Regiões:</span>
+        <.tag_badge variant="active">Brasil</.tag_badge>
+        <.tag_badge variant="muted">Norte</.tag_badge>
+        <.tag_badge variant="muted">Nordeste</.tag_badge>
+        <.tag_badge variant="muted">Centro-Oeste</.tag_badge>
+        <.tag_badge variant="muted">Sudeste</.tag_badge>
+        <.tag_badge variant="muted">Sul</.tag_badge>
+      </div>
+    </div>
+  </section>
+
+  <.empty_state
+    icon="hero-chat-bubble-left-right"
+    title="O feed está pronto para as primeiras conversas"
+    description="Ainda não há publicações registradas. Estamos preparando o acesso por convites e a escrita em Markdown para receber debates calmos, relatos de prática e dúvidas técnicas da comunidade."
+  >
+    <:actions>
+      <.link
+        navigate={~p"/editorial"}
+        class="inline-flex items-center gap-1.5 rounded-md bg-base-content px-4 py-2 text-sm font-medium text-base-100 transition-opacity hover:opacity-90"
+      >
+        <span>Ler o editorial de lançamento</span>
+        <.icon name="hero-arrow-right-micro" class="size-4" />
+      </.link>
+
+      <.link
+        navigate={~p"/projetos"}
+        class="inline-flex items-center gap-1.5 rounded-md border border-base-300 bg-base-100 px-4 py-2 text-sm font-medium text-base-content transition-colors hover:bg-base-200"
+      >
+        <span>Conhecer a vitrine de projetos</span>
+      </.link>
+    </:actions>
+  </.empty_state>
+</Layouts.app>
