@@ -20,6 +20,7 @@ defmodule Computeiro.Accounts.User do
     field :invites_remaining, :integer, default: 0
 
     belongs_to :invited_by, __MODULE__
+    has_many :sent_invites, Computeiro.Accounts.Invite, foreign_key: :inviter_id
 
     timestamps(type: :utc_datetime)
   end
@@ -39,7 +40,6 @@ defmodule Computeiro.Accounts.User do
     user
     |> cast(attrs, [:email, :username])
     |> validate_email(opts)
-    |> validate_username(opts)
   end
 
   defp validate_email(changeset, opts) do
@@ -165,13 +165,15 @@ defmodule Computeiro.Accounts.User do
   end
 
   def maybe_validate_unique_username(changeset, opts) do
-    if Keyword.get(opts, :validate_unique, true) do
-      changeset
-      |> unsafe_validate_unique(:username, Computeiro.Repo)
-      |> unique_constraint(:username)
-    else
-      changeset
-    end
+    changeset =
+      if Keyword.get(opts, :validate_unique, true) do
+        changeset
+        |> unsafe_validate_unique(:username, Computeiro.Repo)
+      else
+        changeset
+      end
+
+    unique_constraint(changeset, :username)
   end
 
   def registration_changeset(user, attrs, opts \\ []) do
