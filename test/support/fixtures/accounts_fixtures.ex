@@ -53,6 +53,22 @@ defmodule Computeiro.AccountsFixtures do
     Scope.for_user(user)
   end
 
+  def invite_fixture(attrs \\ %{}) do
+    attrs = Enum.into(attrs, %{})
+
+    attrs =
+      if Map.has_key?(attrs, :inviter_id) do
+        attrs
+      else
+        inviter = user_fixture()
+        Map.put(attrs, :inviter_id, inviter.id)
+      end
+
+    %Accounts.Invite{}
+    |> Accounts.Invite.create_changeset(attrs)
+    |> Computeiro.Repo.insert!()
+  end
+
   def set_password(user) do
     {:ok, {user, _expired_tokens}} =
       Accounts.update_user_password(user, %{password: valid_user_password()})
