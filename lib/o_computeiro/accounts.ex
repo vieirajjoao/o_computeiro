@@ -5,8 +5,8 @@ defmodule Computeiro.Accounts do
 
   import Ecto.Query, warn: false
   alias Computeiro.Repo
-
-  alias Computeiro.Accounts.{User, UserToken, UserNotifier}
+  alias Ecto.Multi
+  alias Computeiro.Accounts.{User, UserToken, UserNotifier, Invite}
 
   ## Database getters
 
@@ -296,6 +296,13 @@ defmodule Computeiro.Accounts do
 
         {:ok, {user, tokens_to_expire}}
       end
+    end)
+  end
+
+  def register_with_invite(code, user_attrs) do
+    Multi.new()
+    |> Multi.run(:invite, fn repo, valid ->
+      
     end)
   end
 end
